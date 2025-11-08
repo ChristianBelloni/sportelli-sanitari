@@ -1,0 +1,8 @@
+[workspace]
+members = ["backend", "desktop", "shared"]
+
+
+resolver = "3"
+
+[workspace.dependencies]
+shared = { path = "./shared" }

@@ -1,0 +1,32 @@
+import { TabWidget } from "std-widgets.slint";
+import { ApriPratica, Constants } from "apri_pratica.slint";
+
+export { Constants }
+
+
+export component MainWindow inherits Window {
+    preferred-height: 720px;
+    preferred-width: 1280px;
+
+    TabWidget {
+        Tab {
+            title: "Apri pratica";
+            ApriPratica { }
+        }
+
+        Tab {
+            title: "Avvia pratica";
+            Rectangle { }
+        }
+
+        Tab {
+            title: "Pratiche in corso";
+            Rectangle { }
+        }
+
+        Tab {
+            title: "Contestazioni";
+            Rectangle { }
+        }
+    }
+}

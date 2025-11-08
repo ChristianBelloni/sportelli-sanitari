@@ -1,0 +1,232 @@
+import { LineEdit, ComboBox, Button } from "std-widgets.slint";
+
+component Divider inherits Rectangle {
+    height: 40px;
+    Rectangle {
+        height: 3px;
+        background: Colors.white;
+        border-radius: 5px;
+    }
+}
+
+export global Constants {
+    in property <[string]> inad;
+    in property <[string]> area_clinica;
+    in property <[string]> visita_esame;
+    in property <[string]> priorita;
+    in property <[string]> destinatario;
+}
+
+component ComboTextBox {
+    in property <[string]> model;
+    in-out property <string> current-value;
+    in property <string> with-text-option;
+    in-out property <string> text;
+
+    HorizontalLayout {
+        if root.current-value != root.with-text-option: ComboBox {
+            model: root.model;
+            current-value <=> root.current-value;
+        }
+
+        if root.current-value == root.with-text-option: HorizontalLayout {
+            spacing: 5px;
+            LineEdit {
+                text <=> root.text;
+            }
+
+            Button {
+                text: "x";
+                clicked => {
+                    root.text = "";
+                    root.current-value = "";
+                }
+            }
+        }
+    }
+}
+
+export component ApriPratica inherits Rectangle {
+
+    in property <int> n_pratica;
+    in property <string> sportello;
+
+    // Anagrafica
+    property <string> age;
+    property <string> name;
+    property <string> surname;
+    property <string> phone_number;
+    property <string> email;
+    property <string> sex;
+    property <string> other_sex;
+    
+    // Descrizione
+    property <string> inad;
+    property <string> other_inad;
+    property <string> area_clinica;
+    property <string> other_area_clinica;
+    property <string> visita_esame;
+    property <string> other_visita_esame;
+    property <string> priorita;
+    property <string> destinatario;
+
+    GridLayout {
+        spacing: 10px;
+        padding: 50px;
+
+        Row {
+            Text {
+                colspan: 3;
+                text: @tr("N. Pratica: {}", root.n_pratica);
+                font-size: 2rem;
+            }
+
+            Text {
+                colspan: 3;
+                text: @tr("Sportello: {0}", root.sportello);
+                font-size: 2.3rem;
+            }
+        }
+
+        Divider {
+            colspan: 6;
+        }
+
+        Row {
+            Text {
+                colspan: 6;
+                text: "Anagrafica";
+                font-size: 1.6rem;
+            }
+        }
+
+        Row {
+            Text {
+                text: "Età";
+            }
+
+            Text {
+                text: "Nome";
+            }
+
+            Text {
+                text: "Cognome";
+            }
+
+            Text {
+                text: "Numero telefonico";
+            }
+
+            Text {
+                text: "Email";
+            }
+
+            Text {
+                text: "Sesso";
+            }
+        }
+
+        Row {
+            LineEdit {
+                text <=> root.age;
+                input-type: InputType.number;
+            }
+
+            LineEdit {
+                text <=> root.name;
+            }
+
+            LineEdit {
+                text <=> root.surname;
+            }
+
+            LineEdit {
+                text <=> root.phone_number;
+            }
+
+            LineEdit {
+                text <=> root.email;
+            }
+
+            ComboTextBox {
+                model: ["Uomo", "Donna", "Altro"];
+                with-text-option: "Altro";
+                current-value <=> root.sex;
+                text <=> root.other_sex;
+            }
+        }
+
+        Divider {
+            colspan: 6;
+        }
+
+        Row {
+            Text {
+                colspan: 6;
+                text: "Descrizione";
+                font-size: 1.6rem;
+            }
+        }
+
+        Row {
+            Text {
+                text: "Inad.";
+            }
+
+            Text {
+                text: "Area clinica";
+            }
+
+            Text {
+                text: "Visita/Esame";
+            }
+
+            Text {
+                text: "Priorità";
+            }
+
+            Text {
+                text: "Destinatario";
+            }
+        }
+
+        Row {
+            ComboTextBox {
+                model: Constants.inad;
+                current-value: root.inad;
+                with-text-option: "Altro";
+                text <=> root.other_inad;
+            }
+
+            ComboTextBox {
+                model: Constants.area_clinica;
+                current-value: root.area_clinica;
+                with-text-option: "Altro";
+                text <=> root.other_area_clinica;
+            }
+
+            ComboTextBox {
+                model: Constants.visita_esame;
+                current-value: root.visita_esame;
+                with-text-option: "Altro";
+                text <=> root.other_visita_esame;
+            }
+
+            ComboBox {
+                model: Constants.priorita;
+                current-value: root.priorita;
+            }
+
+            ComboTextBox {
+                model: Constants.visita_esame;
+                current-value: root.visita_esame;
+                with-text-option: "Altro";
+                text <=> root.other_visita_esame;
+            }
+        }
+
+        Row { }
+
+        Rectangle { }
+    }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "desktop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+shared.workspace = true
+
+iced = "0.13.1"
+iced_aw = "0.12.2"
+iced-optional-element-shim = "0.1.1"
+slint = "1.14.1"
+
+[build-dependencies]
+slint-build = "1.14.1"
