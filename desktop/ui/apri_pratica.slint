@@ -1,4 +1,10 @@
-import { LineEdit, ComboBox, Button } from "std-widgets.slint";
+import {
+    LineEdit,
+    ComboBox,
+    Button,
+    TextEdit,
+    StandardButton,
+} from "std-widgets.slint";
 
 component Divider inherits Rectangle {
     height: 40px;
@@ -18,6 +24,7 @@ export global Constants {
 }
 
 component ComboTextBox {
+    in-out property <int> current-index;
     in property <[string]> model;
     in-out property <string> current-value;
     in property <string> with-text-option;
@@ -27,6 +34,7 @@ component ComboTextBox {
         if root.current-value != root.with-text-option: ComboBox {
             model: root.model;
             current-value <=> root.current-value;
+            current-index <=> root.current-index;
         }
 
         if root.current-value == root.with-text-option: HorizontalLayout {
@@ -48,41 +56,48 @@ component ComboTextBox {
 
 export component ApriPratica inherits Rectangle {
 
-    in property <int> n_pratica;
+    in property <int> n-pratica;
     in property <string> sportello;
 
     // Anagrafica
     property <string> age;
     property <string> name;
     property <string> surname;
-    property <string> phone_number;
+    property <string> phone-number;
     property <string> email;
+
     property <string> sex;
-    property <string> other_sex;
+    property <int> sex-index;
+    property <string> other-sex;
     
     // Descrizione
     property <string> inad;
-    property <string> other_inad;
-    property <string> area_clinica;
-    property <string> other_area_clinica;
-    property <string> visita_esame;
-    property <string> other_visita_esame;
+    property <int> inad-index;
+    property <string> other-inad;
+
+    property <string> area-clinica;
+    property <int> area-clinica-index;
+    property <string> other-area-clinica;
+
+    property <string> visita-esame;
+    property <int> visita-esame-index;
+    property <string> other-visita-esame;
+
     property <string> priorita;
+    property <int> priorita-index;
+
     property <string> destinatario;
+    property <int> destinatario-index;
+
+    property <string> notes;
 
     GridLayout {
-        spacing: 10px;
+        spacing: 20px;
         padding: 50px;
 
         Row {
             Text {
-                colspan: 3;
-                text: @tr("N. Pratica: {}", root.n_pratica);
-                font-size: 2rem;
-            }
-
-            Text {
-                colspan: 3;
+                colspan: 6;
                 text: @tr("Sportello: {0}", root.sportello);
                 font-size: 2.3rem;
             }
@@ -141,7 +156,7 @@ export component ApriPratica inherits Rectangle {
             }
 
             LineEdit {
-                text <=> root.phone_number;
+                text <=> root.phone-number;
             }
 
             LineEdit {
@@ -152,7 +167,8 @@ export component ApriPratica inherits Rectangle {
                 model: ["Uomo", "Donna", "Altro"];
                 with-text-option: "Altro";
                 current-value <=> root.sex;
-                text <=> root.other_sex;
+                current-index <=> root.sex-index;
+                text <=> root.other-sex;
             }
         }
 
@@ -188,44 +204,67 @@ export component ApriPratica inherits Rectangle {
             Text {
                 text: "Destinatario";
             }
+
+            Text {
+                text: "Note";
+            }
         }
 
         Row {
             ComboTextBox {
                 model: Constants.inad;
-                current-value: root.inad;
+                current-value <=> root.inad;
+                current-index <=> root.inad-index;
                 with-text-option: "Altro";
-                text <=> root.other_inad;
+                text <=> root.other-inad;
             }
 
             ComboTextBox {
-                model: Constants.area_clinica;
-                current-value: root.area_clinica;
+                model: Constants.area-clinica;
+                current-value <=> root.area-clinica;
+                current-index <=> root.area-clinica-index;
                 with-text-option: "Altro";
-                text <=> root.other_area_clinica;
+                text <=> root.other-area-clinica;
             }
 
             ComboTextBox {
-                model: Constants.visita_esame;
-                current-value: root.visita_esame;
+                model: Constants.visita-esame;
+                current-value <=> root.visita-esame;
+                current-index <=> root.visita-esame-index;
                 with-text-option: "Altro";
-                text <=> root.other_visita_esame;
+                text <=> root.other-visita-esame;
             }
 
             ComboBox {
                 model: Constants.priorita;
-                current-value: root.priorita;
+                current-value <=> root.priorita;
+                current-index <=> root.priorita-index;
             }
 
-            ComboTextBox {
-                model: Constants.visita_esame;
-                current-value: root.visita_esame;
-                with-text-option: "Altro";
-                text <=> root.other_visita_esame;
+            ComboBox {
+                model: Constants.destinatario;
+                current-value <=> root.destinatario;
+                current-index <=> root.destinatario-index;
+            }
+
+            LineEdit {
+                text <=> root.notes;
             }
         }
 
-        Row { }
+        Divider {
+            colspan: 6;
+        }
+
+        Row {
+            Button {
+                col: 5;
+                text: "Apri pratica";
+                primary: true;
+                clicked => {
+                }
+            }
+        }
 
         Rectangle { }
     }

@@ -1,16 +1,5 @@
 use std::fmt::{Debug, Display};
 
-pub struct DescrizionePratica {
-    pub id: u64,
-    pub sportello: Sportello,
-    pub età: u8,
-    pub sesso: Sesso,
-    pub inadempimento: Inadempimento,
-    pub area_clinica: AreaClinica,
-    pub visita_esame: VisitaEsame,
-    pub priorità: Priorita,
-}
-
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Priorita {
     Urgente,
@@ -63,6 +52,7 @@ impl VisitaEsame {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Destinatario {
     ASST7Laghi,
     ASSTValleOlona,
@@ -90,6 +80,72 @@ pub enum Destinatario {
     URPASSTBGOvest,
     URPIstitutoTumoriMilano,
     URPCasaDiCuraIGEA,
+}
+
+impl Display for Destinatario {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Destinatario::ASST7Laghi => f.write_str("ASST7Laghi"),
+            Destinatario::ASSTValleOlona => f.write_str("ASSTValleOlona"),
+            Destinatario::ATSInsubria => f.write_str("ATSInsubria"),
+            Destinatario::DifRegionale => f.write_str("DifRegionale"),
+            Destinatario::ASST7LaghiEDiff => f.write_str("ASST7LaghiEDiff"),
+            Destinatario::IRCCSPoliclinico => f.write_str("IRCCSPoliclinico"),
+            Destinatario::ASSTFateBeneFratelli => f.write_str("ASSTFateBeneFratelli"),
+            Destinatario::Sacco => f.write_str("Sacco"),
+            Destinatario::ASSTPiniCTO => f.write_str("ASSTPiniCTO"),
+            Destinatario::ASSTNordMilano => f.write_str("ASSTNordMilano"),
+            Destinatario::URPSanDonato => f.write_str("URPSanDonato"),
+            Destinatario::URPAuxologico => f.write_str("URPAuxologico"),
+            Destinatario::ATSMilano => f.write_str("ATSMilano"),
+            Destinatario::ASSTSantiPaoloCarlo => f.write_str("ASSTSantiPaoloCarlo"),
+            Destinatario::URPCardiologicoMonzino => f.write_str("URPCardiologicoMonzino"),
+            Destinatario::URPSanPioXHumanitas => f.write_str("URPSanPioXHumanitas"),
+            Destinatario::URPGruppoMultimedica => f.write_str("URPGruppoMultimedica"),
+            Destinatario::URPOspedaleNiguarda => f.write_str("URPOspedaleNiguarda"),
+            Destinatario::URPSanRaffaele => f.write_str("URPSanRaffaele"),
+            Destinatario::ASSTOvestMilano => f.write_str("ASSTOvestMilano"),
+            Destinatario::IRCCSMaugeriPavia => f.write_str("IRCCSMaugeriPavia"),
+            Destinatario::DifensoreCivico => f.write_str("DifensoreCivico"),
+            Destinatario::IRCCSNeurologicoCarloBesta => f.write_str("IRCCSNeurologicoCarloBesta"),
+            Destinatario::URPASSTBGOvest => f.write_str("URPASSTBGOvest"),
+            Destinatario::URPIstitutoTumoriMilano => f.write_str("URPIstitutoTumoriMilano"),
+            Destinatario::URPCasaDiCuraIGEA => f.write_str("URPCasaDiCuraIGEA"),
+        }
+    }
+}
+
+impl Destinatario {
+    pub const fn list() -> [Destinatario; 26] {
+        [
+            Self::ASST7Laghi,
+            Self::ASSTValleOlona,
+            Self::ATSInsubria,
+            Self::DifRegionale,
+            Self::ASST7LaghiEDiff,
+            Self::IRCCSPoliclinico,
+            Self::ASSTFateBeneFratelli,
+            Self::Sacco,
+            Self::ASSTPiniCTO,
+            Self::ASSTNordMilano,
+            Self::URPSanDonato,
+            Self::URPAuxologico,
+            Self::ATSMilano,
+            Self::ASSTSantiPaoloCarlo,
+            Self::URPCardiologicoMonzino,
+            Self::URPSanPioXHumanitas,
+            Self::URPGruppoMultimedica,
+            Self::URPOspedaleNiguarda,
+            Self::URPSanRaffaele,
+            Self::ASSTOvestMilano,
+            Self::IRCCSMaugeriPavia,
+            Self::DifensoreCivico,
+            Self::IRCCSNeurologicoCarloBesta,
+            Self::URPASSTBGOvest,
+            Self::URPIstitutoTumoriMilano,
+            Self::URPCasaDiCuraIGEA,
+        ]
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

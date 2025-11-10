@@ -1,0 +1,47 @@
+import { LineEdit, Button } from "std-widgets.slint";
+
+component LoginTextInput inherits VerticalLayout {
+    in property <string> label;
+    in-out property <string> text;
+    in property <InputType> input-type;
+    spacing: 10px;
+    Text {
+        text: root.label;
+    }
+
+    LineEdit {
+        text <=> root.text;
+        input-type: root.input-type;
+    }
+}
+
+export component Login inherits Rectangle {
+    property <string> username;
+    property <string> password;
+    callback login(string, string);
+
+    VerticalLayout {
+        alignment: LayoutAlignment.center;
+        spacing: 30px;
+        padding: 200px;
+
+        LoginTextInput {
+            label: "username";
+            text <=> root.username;
+        }
+
+        LoginTextInput {
+            label: "password";
+            text <=> root.password;
+            input-type: InputType.password;
+        }
+
+        Button {
+            primary: true;
+            text: "Accedi";
+            clicked => {
+                login(root.username, root.password)
+            }
+        }
+    }
+}

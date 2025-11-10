@@ -1,0 +1,15 @@
+[
+  {
+    "raw_cookie": "id=TJ3PcEdSLcJsoIQfWvSzJQ; HttpOnly; SameSite=Strict; Secure; Path=/; Max-Age=30",
+    "path": [
+      "/",
+      true
+    ],
+    "domain": {
+      "HostOnly": "localhost"
+    },
+    "expires": {
+      "AtUtc": "2025-11-09T14:51:13Z"
+    }
+  }
+]

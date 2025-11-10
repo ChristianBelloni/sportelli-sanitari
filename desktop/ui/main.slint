@@ -1,5 +1,6 @@
 import { TabWidget } from "std-widgets.slint";
 import { ApriPratica, Constants } from "apri_pratica.slint";
+import { Login } from "login.slint";
 
 export { Constants }
 
@@ -8,10 +9,17 @@ export component MainWindow inherits Window {
     preferred-height: 720px;
     preferred-width: 1280px;
 
-    TabWidget {
+    in property <string> sportello;
+    in property <bool> is-logged;
+
+    callback login(string, string);
+
+    if is-logged: TabWidget {
         Tab {
             title: "Apri pratica";
-            ApriPratica { }
+            ApriPratica {
+                sportello: root.sportello;
+            }
         }
 
         Tab {
@@ -27,6 +35,12 @@ export component MainWindow inherits Window {
         Tab {
             title: "Contestazioni";
             Rectangle { }
+        }
+    }
+
+    if !is-logged: Login {
+        login(username, password) => {
+            root.login(username, password);
         }
     }
 }
